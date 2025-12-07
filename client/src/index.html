@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marvel & DC Quiz Master</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Home Screen -->
+    <div id="homeScreen" class="screen active">
+        <div class="container">
+            <div class="card">
+                <div class="icon-group">
+                    <svg class="icon-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                    </svg>
+                    <svg class="icon-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                        <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                        <path d="M4 22h16"></path>
+                        <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+                        <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+                        <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+                    </svg>
+                </div>
+                <h1>Marvel & DC Quiz</h1>
+                <p class="subtitle">Test your superhero knowledge!</p>
+                
+                <div class="details-box">
+                    <h3>Quiz Details:</h3>
+                    <ul>
+                        <li><span class="dot"></span> 10+ Questions Total</li>
+                        <li><span class="dot"></span> 5 Minutes Time Limit</li>
+                        <li><span class="dot"></span> Multiple Choice Format</li>
+                    </ul>
+                </div>
+                
+                <button onclick="startQuiz()" class="btn btn-gradient">
+                    <span id="startBtnText">Start Quiz</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quiz Screen -->
+    <div id="quizScreen" class="screen">
+        <div class="quiz-container">
+            <!-- Header -->
+            <div class="quiz-header">
+                <div class="timer">
+                    <svg class="timer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    <span id="timeDisplay" class="timer-text">5:00</span>
+                </div>
+                <div class="question-count">
+                    Question <span id="currentQ">1</span> / <span id="totalQ">0</span>
+                </div>
+            </div>
+            
+            <div class="progress-bar">
+                <div id="progressFill" class="progress-fill"></div>
+            </div>
+
+            <!-- Question Card -->
+            <div class="quiz-card">
+                <h2 id="questionText" class="question-text"></h2>
+                
+                <div id="choicesContainer" class="choices-container"></div>
+            </div>
+
+            <!-- Navigation -->
+            <div class="quiz-nav">
+                <button onclick="previousQuestion()" id="prevBtn" class="btn btn-secondary" disabled>
+                    Previous
+                </button>
+                
+                <button onclick="nextQuestion()" id="nextBtn" class="btn btn-gradient">
+                    Next
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                </button>
+                
+                <button onclick="submitQuiz()" id="submitBtn" class="btn btn-success" style="display:none;" disabled>
+                    Submit Quiz
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                        <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                        <path d="M4 22h16"></path>
+                        <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+                        <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+                        <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Quick Navigation -->
+            <div class="quick-nav">
+                <h3>Quick Navigation:</h3>
+                <div id="quickNavContainer" class="quick-nav-grid"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Result Screen -->
+    <div id="resultScreen" class="screen">
+        <div class="container">
+            <div class="card">
+                <svg class="icon-trophy-large" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                    <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                    <path d="M4 22h16"></path>
+                    <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+                    <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+                    <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+                </svg>
+                
+                <h1>Quiz Complete!</h1>
+                <p id="resultMessage" class="subtitle result-subtitle"></p>
+
+                <div class="result-box">
+                    <div class="score-display">
+                        <div id="scoreText" class="score-number"></div>
+                        <div id="percentageText" class="percentage-text"></div>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button onclick="retryQuiz()" class="btn btn-gradient full-width">
+                        <svg class="btn-icon-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="1 4 1 10 7 10"></polyline>
+                            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+                        </svg>
+                        Try Again
+                    </button>
+                    <button onclick="goHome()" class="btn btn-secondary full-width">
+                        <svg class="btn-icon-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                        </svg>
+                        Back to Home
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="screen loading-screen">
+        <div class="card">
+            <div class="spinner"></div>
+            <p id="loadingText">Loading...</p>
+        </div>
+    </div>
+
+    <!-- Error Screen -->
+    <div id="errorScreen" class="screen">
+        <div class="container">
+            <div class="card">
+                <svg class="icon-error" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="15" y1="9" x2="9" y2="15"></line>
+                    <line x1="9" y1="9" x2="15" y2="15"></line>
+                </svg>
+                <h2>Error</h2>
+                <p id="errorMessage">Something went wrong</p>
+                <button onclick="goHome()" class="btn btn-gradient">Go Home</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
